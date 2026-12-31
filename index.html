@@ -159,11 +159,35 @@
     }
     .search-clear.show { display: flex; }
 
-    /* Notice Bar */
+    /* Notice Bar — Sleek Dark Cinema Pill */
     .notice-bar {
-      display: none; background: linear-gradient(90deg, #991b1b, var(--red));
-      color: #fff; font-size: 12px; font-weight: 600;
-      padding: 7px 14px; text-align: center;
+      display: none;
+      margin: 8px 14px 2px;
+      padding: 9px 12px;
+      background: linear-gradient(135deg, rgba(28, 28, 34, 0.96), rgba(18, 18, 22, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-left: 3px solid var(--red);
+      border-radius: 10px;
+      color: #f4f4f5;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+    .notice-bar.show { display: flex; }
+    .notice-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--red); flex-shrink: 0;
+      box-shadow: 0 0 8px rgba(229, 9, 20, 0.85);
+    }
+    .notice-text { flex: 1; min-width: 0; word-break: break-word; }
+    .notice-close {
+      background: rgba(255, 255, 255, 0.07); border: none; color: #a1a1aa;
+      width: 22px; height: 22px; border-radius: 50%; font-size: 11px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; cursor: pointer;
     }
 
     /* Underline Navigation Tabs (MovieBox Style) */
@@ -259,12 +283,57 @@
       width: 16px; border-radius: 4px; background: var(--red);
     }
 
-    /* Ad Banner */
-    .ad-box {
-      margin: 10px 14px; border-radius: 12px; overflow: hidden;
-      border: 1px solid var(--border); display: none;
+    /* v3.2: Trending Sub-Pills, Language Tag & Big Watermark Rank */
+    .trend-sub-pills {
+      display: flex; gap: 6px; overflow-x: auto; padding: 0 14px 9px;
+      scrollbar-width: none;
     }
-    .ad-box img { width: 100%; max-height: 92px; object-fit: cover; display: block; }
+    .trend-sub-pills::-webkit-scrollbar { display: none; }
+    .t-pill {
+      padding: 4px 11px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.08);
+      background: #18181d; color: #b4b4be; font-size: 11px; font-weight: 700;
+      white-space: nowrap; cursor: pointer; transition: 0.15s;
+    }
+    .t-pill.active {
+      background: #ffffff; color: #09090b; border-color: #ffffff;
+    }
+    .tag-lang {
+      position: absolute; top: 5px; right: 5px; z-index: 2;
+      background: rgba(9, 9, 11, 0.72); backdrop-filter: blur(4px);
+      color: #f4f4f5; font-size: 8.5px; font-weight: 800;
+      padding: 2px 5px; border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .trend-big-num {
+      position: absolute; bottom: -4px; right: 3px; z-index: 2;
+      font-size: 38px; font-weight: 900; line-height: 1;
+      color: rgba(255, 255, 255, 0.85);
+      -webkit-text-stroke: 1.5px rgba(9, 9, 11, 0.85);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+      pointer-events: none;
+      font-style: italic;
+    }
+
+    /* Ad Banner & Native Slot */
+    .ad-box {
+      margin: 12px 14px; border-radius: 12px; overflow: hidden;
+      background: #121216;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 6px;
+      display: none;
+      text-align: center;
+    }
+    .ad-box img { width: 100%; max-height: 92px; object-fit: cover; display: block; border-radius: 8px; }
+    .ad-slot-banner {
+      display: flex; justify-content: center; align-items: center;
+      min-height: 50px; width: 100%; overflow: hidden;
+    }
+    .ad-slot-banner iframe {
+      border: 0; overflow: hidden; width: 320px; height: 50px; max-width: 100%; display: block;
+    }
+    .ad-slot-native {
+      width: 100%; min-height: 60px; color: #f4f4f5; text-align: left;
+    }
 
     /* Categories Filter Pills */
     .cats {
@@ -751,7 +820,7 @@
   </div>
 </header>
 
-<div id="noticeBar" class="notice-bar"></div>
+<div id="noticeBar" class="notice-bar"><span class="notice-dot"></span><span class="notice-text" id="noticeText"></span><button type="button" class="notice-close" onclick="dismissNotice()" aria-label="Close">✕</button></div>
 
 <!-- TAB 1: HOME -->
 <div id="page-home" class="page active">
@@ -1509,8 +1578,7 @@
 
     const homeAd = document.getElementById("homeAdBox");
     if (homeAd) {
-      const canShowAd = appSettings.adsEnabled && appSettings.homeAdImg && appSettings.homeAdLink;
-      homeAd.style.display = (showShelves && canShowAd) ? "block" : "none";
+      homeAd.style.display = (showShelves && !!appSettings.adsEnabled) ? "block" : "none";
     }
 
     document.getElementById("homeSubTabs").style.display = isSearching ? "none" : "flex";
@@ -1523,6 +1591,14 @@
 
     renderContinueWatching();
   }
+
+  window.dismissNotice = () => {
+    const nb = document.getElementById("noticeBar");
+    if (nb) nb.classList.remove("show");
+    if (appSettings && appSettings.notice) {
+      sessionStorage.setItem("cb_notice_dismissed", appSettings.notice);
+    }
+  };
 
   window.clearSearchInput = () => {
     const inp = document.getElementById("searchInput");
@@ -1539,18 +1615,47 @@
     document.getElementById("appTitleLogo").innerHTML = formatBrandHTML(appSettings.appName);
 
     const nb = document.getElementById("noticeBar");
-    if (appSettings.notice) { nb.textContent = appSettings.notice; nb.style.display = "block"; }
-    else { nb.style.display = "none"; }
+    const nt = document.getElementById("noticeText");
+    if (appSettings.notice && sessionStorage.getItem("cb_notice_dismissed") !== appSettings.notice) {
+      if (nt) nt.textContent = appSettings.notice;
+      nb.classList.add("show");
+    } else {
+      nb.classList.remove("show");
+    }
 
     const hAd = document.getElementById("homeAdBox");
     const pAd = document.getElementById("playerAdBox");
-    if (appSettings.adsEnabled && appSettings.homeAdImg && appSettings.homeAdLink) {
-      hAd.innerHTML = `<a href="${appSettings.homeAdLink}" target="_blank"><img src="${appSettings.homeAdImg}" alt="Sponsored" /></a>`;
+    if (appSettings.adsEnabled) {
+      if (appSettings.homeAdImg && appSettings.homeAdLink) {
+        hAd.innerHTML = `<a href="${appSettings.homeAdLink}" target="_blank" rel="noopener"><img src="${appSettings.homeAdImg}" alt="Sponsored" /></a>`;
+      } else if (!window._adsterraBannerLoaded) {
+        window._adsterraBannerLoaded = true;
+        hAd.innerHTML = '<div class="ad-slot-banner"><iframe id="adsterraBannerFrame" width="320" height="50" scrolling="no" frameborder="0"></iframe></div>';
+        const bf = document.getElementById("adsterraBannerFrame");
+        if (bf) {
+          bf.srcdoc = '<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;background:transparent;display:flex;justify-content:center;align-items:center;overflow:hidden;}</style></head><body><script>atOptions={"key":"1f634488d8d0d3c2340eaa3e7a8f63f0","format":"iframe","height":50,"width":320,"params":{}};<\/script><script data-cfasync="false" src="https://bancadeltempoidea.org/22/1f634488d8d0d3c2340eaa3e7a8f63f0"><\/script></body></html>';
+        }
+      }
+      if (appSettings.playerAdImg && appSettings.playerAdLink) {
+        pAd.innerHTML = `<a href="${appSettings.playerAdLink}" target="_blank" rel="noopener"><img src="${appSettings.playerAdImg}" alt="Sponsored" /></a>`;
+        pAd.style.display = "block";
+      } else {
+        if (!window._adsterraNativeLoaded) {
+          window._adsterraNativeLoaded = true;
+          pAd.innerHTML = '<div class="ad-slot-native"><div id="container-9dfbd0f0605b8bdfde2c147afa453d81"></div></div>';
+          const ns = document.createElement("script");
+          ns.async = true;
+          ns.setAttribute("fetchpriority", "high");
+          ns.setAttribute("data-cfasync", "false");
+          ns.src = "https://bancadeltempoidea.org/21/9dfbd0f0605b8bdfde2c147afa453d81";
+          pAd.appendChild(ns);
+        }
+        pAd.style.display = "block";
+      }
+    } else {
+      hAd.style.display = "none";
+      pAd.style.display = "none";
     }
-    if (appSettings.adsEnabled && appSettings.playerAdImg && appSettings.playerAdLink) {
-      pAd.innerHTML = `<a href="${appSettings.playerAdLink}" target="_blank"><img src="${appSettings.playerAdImg}" alt="Sponsored" /></a>`;
-      pAd.style.display = "block";
-    } else { pAd.style.display = "none"; }
 
     updateHomeVisibility();
     checkSystemPopups(false);
@@ -1658,6 +1763,37 @@
   const MOVIES_CACHE_KEY = "cb_movies_cache_v1";
   const MOVIES_CACHE_TTL = 30 * 60 * 1000;
 
+  let searchHintTimer = null;
+
+  function detectLangBadge(m) {
+    const txt = `${m.title || ''} ${m.category || ''} ${m.language || ''}`.toLowerCase();
+    if (txt.includes("dual")) return "Dual";
+    if (txt.includes("hindi") || txt.includes("bollywood")) return "Hindi";
+    if (txt.includes("tamil")) return "Tamil";
+    if (txt.includes("telugu")) return "Telugu";
+    if ((m.type || '').toLowerCase() === 'series') return "Series";
+    return "HD";
+  }
+
+  function startSearchHintRotation() {
+    const inp = document.getElementById("searchInput");
+    if (!inp || !allMedia.length) return;
+    if (searchHintTimer) clearInterval(searchHintTimer);
+    const pool = [...allMedia]
+      .sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0))
+      .slice(0, 10)
+      .map(m => decodeHTML(m.title || '').trim())
+      .filter(Boolean);
+    if (!pool.length) return;
+    let hi = 0;
+    inp.placeholder = `Search "${pool[0]}"...`;
+    searchHintTimer = setInterval(() => {
+      if (document.activeElement === inp || inp.value.trim()) return;
+      hi = (hi + 1) % pool.length;
+      inp.placeholder = `Search "${pool[hi]}"...`;
+    }, 3200);
+  }
+
   function renderTrendingRow() {
     const sec = document.getElementById("trendingSection");
     const track = document.getElementById("trendingTrack");
@@ -1669,7 +1805,8 @@
       return `
       <div class="trend-card" onclick="openMedia('${m.id}')">
         <div class="shelf-poster">
-          <span class="trend-rank">#${i + 1}</span>
+          <span class="trend-rank ${i < 3 ? 'new-pill' : ''}">#${i + 1}</span>
+          <span class="tag-lang">${detectLangBadge(m)}</span>
           <span class="tag-rate"><i>★</i> ${avg}</span>
           <img src="${m.poster}" loading="lazy" alt="${decodeHTML(m.title || '')}" onerror="this.src='https://via.placeholder.com/240x360/1a1a20/e50914?text=CINEBOX'" />
         </div>
@@ -1677,6 +1814,7 @@
       </div>
     `;
     }).join("");
+    startSearchHintRotation();
   }
 
   function renderNewAddedRow() {
@@ -1691,6 +1829,7 @@
       <div class="trend-card" onclick="openMedia('${m.id}')">
         <div class="shelf-poster">
           <span class="trend-rank new-pill">NEW</span>
+          <span class="tag-lang">${detectLangBadge(m)}</span>
           <span class="tag-rate"><i>★</i> ${avg}</span>
           <img src="${m.poster}" loading="lazy" alt="${decodeHTML(m.title || '')}" onerror="this.src='https://via.placeholder.com/240x360/1a1a20/e50914?text=CINEBOX'" />
         </div>
@@ -1808,7 +1947,7 @@
     const sec = document.getElementById("heroSection");
     const track = document.getElementById("heroTrack");
     const dots = document.getElementById("heroDots");
-    if (!featured.length) { sec.style.display = "none"; return; }
+    if (!featured.length || !track || !dots) { if (sec) sec.style.display = "none"; return; }
 
     track.innerHTML = featured.map(m => {
       const avg = m.ratingCount ? (m.ratingSum / m.ratingCount).toFixed(1) : "8.5";
