@@ -2946,7 +2946,17 @@
 
   window.clearHistory = () => {
     if (!currentUser) return showToast("Pehle login karein.", false);
-    if (confirm("Watch history clear karein?")) {
+    if (window._clearHistArmed) {
+      window._clearHistArmed = false;
+      clearTimeout(window._clearHistTimer);
+    } else {
+      window._clearHistArmed = true;
+      showToast("Watch History clear karne ke liye dobara tap karein.", false);
+      clearTimeout(window._clearHistTimer);
+      window._clearHistTimer = setTimeout(() => { window._clearHistArmed = false; }, 4000);
+      return;
+    }
+    if (true) {
       db.ref(`users/${currentUser.uid}/history`).remove();
       showToast("✓ Watch history clear ho gayi!", true);
     }
