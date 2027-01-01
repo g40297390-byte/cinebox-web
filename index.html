@@ -607,18 +607,84 @@
     .player-wrap iframe, .player-wrap video { width: 100%; height: 100%; border: none; display: block; }
     .player-wrap:fullscreen { width: 100vw; height: 100vh; }
 
-    /* Player Hint Line */
+    /* Upgraded 3-Step Visual Player Guide */
     .player-hint {
-      background: #141013;
-      border-bottom: 1px solid rgba(229, 9, 20, 0.22);
-      color: #d4d4d8;
-      font-size: 11px;
-      font-weight: 500;
-      padding: 7px 14px;
-      text-align: center;
-      line-height: 1.35;
+      background: linear-gradient(135deg, rgba(229, 9, 20, 0.16), rgba(20, 16, 19, 0.96));
+      border-bottom: 1px solid rgba(229, 9, 20, 0.35);
+      padding: 10px 12px;
     }
-    .player-hint strong { color: #ff6b72; }
+    .player-hint-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: #ff6b72;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      text-align: center;
+      margin-bottom: 7px;
+    }
+    .player-hint-steps {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+    .ph-step {
+      flex: 1;
+      min-width: 0;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 9px;
+      padding: 6px 4px;
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #f4f4f5;
+      line-height: 1.25;
+    }
+    .ph-step b { color: #fbbf24; display: block; font-size: 12px; margin-bottom: 1px; }
+    .ph-arrow { color: #ff6b72; font-weight: 900; font-size: 13px; flex-shrink: 0; }
+
+    /* First-Time Play Guide Banner inside Player */
+    .first-play-guide {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+      background: rgba(9, 9, 11, 0.94);
+      backdrop-filter: blur(6px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 16px;
+      text-align: center;
+    }
+    .first-play-guide.show { display: flex; }
+    .fpg-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .fpg-text {
+      font-size: 12px;
+      color: #d4d4d8;
+      line-height: 1.45;
+      max-width: 300px;
+      margin-bottom: 12px;
+    }
+    .fpg-text strong { color: #fbbf24; }
+    .fpg-btn {
+      background: #e50914;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 22px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(229, 9, 20, 0.45);
+    }
 
     /* 90-Degree Forced Landscape Fallback */
     .player-wrap.force-landscape {
@@ -863,6 +929,30 @@
     <div class="trend-track" id="newAddedTrack"></div>
   </div>
 
+  <div id="top2026Section" class="trend-wrap">
+    <div class="sec-head">
+      <h2>Top Movies of 2026</h2>
+      <span>2026 Hits</span>
+    </div>
+    <div class="trend-track" id="top2026Track"></div>
+  </div>
+
+  <div id="actionThrillerSection" class="trend-wrap">
+    <div class="sec-head">
+      <h2>Action &amp; Thriller</h2>
+      <span class="link" onclick="jumpToCategory('Action')">See All</span>
+    </div>
+    <div class="trend-track" id="actionThrillerTrack"></div>
+  </div>
+
+  <div id="seriesCornerSection" class="trend-wrap">
+    <div class="sec-head">
+      <h2>Web Series Corner</h2>
+      <span class="link" onclick="setHomeMode('series')">See All</span>
+    </div>
+    <div class="trend-track" id="seriesCornerTrack"></div>
+  </div>
+
   <div class="cats" id="catsBar">
     <button class="cat-chip active" data-cat="All">All</button>
     <button class="cat-chip" data-cat="Action">Action</button>
@@ -1026,9 +1116,24 @@
     <div class="player-wrap" id="playerWrap">
       <button class="exit-land-btn" onclick="exitForceLandscape()">✕ Exit Landscape</button>
       <div id="playerMount" style="width:100%; height:100%;"></div>
+      <div class="first-play-guide" id="firstPlayGuide">
+        <div class="fpg-title">⚡ Video Kaise Play Karein?</div>
+        <div class="fpg-text">
+          Play dabane par agar koi <strong>ad page khule</strong> to bas apne phone ka <strong>Back ↩ button</strong> dabayein (1–2 baar).<br/>
+          Video turant chal jayegi!
+        </div>
+        <button type="button" class="fpg-btn" onclick="dismissFirstPlayGuide()">Samajh Gaya ▶</button>
+      </div>
     </div>
     <div class="player-hint">
-      <strong>Tip:</strong> Play dabane par agar ad khule toh <strong>Back</strong> dabayein — video turant chalegi.
+      <div class="player-hint-title">⚡ Ad Khule To Video Kaise Chalayein?</div>
+      <div class="player-hint-steps">
+        <div class="ph-step"><b>1. ▶ Play</b>Button Dabayein</div>
+        <span class="ph-arrow">›</span>
+        <div class="ph-step"><b>2. ↩ Back</b>Ad Khule To Dabao</div>
+        <span class="ph-arrow">›</span>
+        <div class="ph-step"><b>3. 🎬 Watch</b>Video Chalegi!</div>
+      </div>
     </div>
   </div>
 
@@ -1333,6 +1438,12 @@
     if (ov) ov.classList.add("open");
   };
 
+  window.dismissFirstPlayGuide = () => {
+    const fpg = document.getElementById("firstPlayGuide");
+    if (fpg) fpg.classList.remove("show");
+    try { localStorage.setItem("cb_play_guide_seen_v1", "1"); } catch (e) {}
+  };
+
   window.closeReportSheet = () => {
     const ov = document.getElementById("reportOverlay");
     if (ov) ov.classList.remove("open");
@@ -1350,6 +1461,7 @@
       episodeInfo: currentEpLabel || "",
       reason: reason || "Other",
       userEmail: currentUser ? currentUser.email : "Guest",
+      userUid: currentUser ? currentUser.uid : "",
       createdAt: Date.now()
     }).then(() => {
       sessionStorage.setItem(repKey, "1");
@@ -1588,6 +1700,12 @@
     if (trendSec) trendSec.classList.toggle("show", showShelves && allMedia.length > 0);
     const newSec = document.getElementById("newAddedSection");
     if (newSec) newSec.classList.toggle("show", showShelves && allMedia.length > 0);
+    const top26Sec = document.getElementById("top2026Section");
+    if (top26Sec) top26Sec.classList.toggle("show", showShelves && document.getElementById("top2026Track")?.children.length > 0);
+    const actSec = document.getElementById("actionThrillerSection");
+    if (actSec) actSec.classList.toggle("show", showShelves && document.getElementById("actionThrillerTrack")?.children.length > 0);
+    const serSec = document.getElementById("seriesCornerSection");
+    if (serSec) serSec.classList.toggle("show", showShelves && document.getElementById("seriesCornerTrack")?.children.length > 0);
 
     renderContinueWatching();
   }
@@ -1689,7 +1807,15 @@
   // USER AUTH & PROFILE SYNC
   auth.onAuthStateChanged(user => {
     currentUser = user;
+    if (notifRef) { notifRef.off(); notifRef = null; }
+    userNotifications = [];
     if (user) {
+      notifRef = db.ref(`users/${user.uid}/notifications`);
+      notifRef.on("value", snap => {
+        const val = snap.val();
+        userNotifications = val ? Object.entries(val).map(([id, n]) => ({ id, ...n })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)) : [];
+        updateBellDot();
+      });
       const profRef = db.ref(`users/${user.uid}/profile`);
       profRef.once("value", snap => {
         const data = snap.val() || {};
@@ -1841,25 +1967,47 @@
 
   function updateBellDot() {
     const dot = document.getElementById("bellDot");
-    if (!dot || !allMedia.length) return;
-    const latestTs = Math.max(...allMedia.map(m => Number(m.createdAt) || 0));
+    if (!dot) return;
+    const hasUnreadReply = userNotifications.some(n => !n.read);
+    const latestTs = allMedia.length ? Math.max(...allMedia.map(m => Number(m.createdAt) || 0)) : 0;
     const seenTs = Number(localStorage.getItem("cb_last_seen_added_ts") || 0);
-    dot.classList.toggle("show", latestTs > seenTs);
+    dot.classList.toggle("show", hasUnreadReply || (latestTs > seenTs));
   }
 
   window.openNewAddedModal = () => {
     const listEl = document.getElementById("newAddedList");
     const overlay = document.getElementById("newAddedOverlay");
     if (!listEl || !overlay) return;
+    let html = "";
+    if (userNotifications.length) {
+      html += `<div style="display:flex; align-items:center; justify-content:space-between; margin:2px 2px 8px;">
+        <span style="font-size:11px; font-weight:800; color:#ff6b72; text-transform:uppercase; letter-spacing:0.6px;">Admin Replies &amp; Updates</span>
+        <button type="button" onclick="clearUserNotifications()" style="background:none; border:none; color:var(--muted); font-size:11px; font-weight:600; cursor:pointer;">Clear All</button>
+      </div>`;
+      html += userNotifications.map(n => `
+        <div style="background:rgba(229,9,20,0.1); border:1px solid rgba(229,9,20,0.3); border-radius:12px; padding:10px 12px; margin-bottom:8px;">
+          <div style="font-size:12px; font-weight:800; color:#fff; margin-bottom:3px;">${n.title ? decodeHTML(n.title) : "CineBox Team"}</div>
+          <div style="font-size:12px; color:#e5e7eb; line-height:1.4;">${decodeHTML(n.message || "")}</div>
+          <div style="font-size:10px; color:var(--muted); margin-top:4px;">${n.createdAt ? new Date(n.createdAt).toLocaleString() : ""}</div>
+        </div>
+      `).join("");
+      if (currentUser) {
+        userNotifications.forEach(n => {
+          if (!n.read && n.id) {
+            db.ref(`users/${currentUser.uid}/notifications/${n.id}`).update({ read: true });
+          }
+        });
+      }
+      html += `<div style="font-size:11px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:0.6px; margin:12px 2px 8px;">Newly Added</div>`;
+    }
+
     const newest = [...allMedia].sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0)).slice(0, 8);
-    if (!newest.length) {
-      listEl.innerHTML = '<div style="text-align:center;color:var(--muted);padding:20px;font-size:13px;">Abhi koi nayi release nahi hai.</div>';
-    } else {
+    if (!newest.length && !userNotifications.length) {
+      html = '<div style="text-align:center;color:var(--muted);padding:20px;font-size:13px;">Abhi koi nayi release ya notification nahi hai.</div>';
+    } else if (newest.length) {
       const latestTs = Math.max(...newest.map(m => Number(m.createdAt) || 0));
       try { localStorage.setItem("cb_last_seen_added_ts", String(latestTs)); } catch (e) {}
-      const dot = document.getElementById("bellDot");
-      if (dot) dot.classList.remove("show");
-      listEl.innerHTML = newest.map(m => `
+      html += newest.map(m => `
         <div class="notif-item" onclick="closeNewAddedModal(); openMedia('${m.id}')">
           <img src="${m.poster}" loading="lazy" alt="${decodeHTML(m.title || '')}" />
           <div style="flex:1; min-width:0;">
@@ -1872,6 +2020,9 @@
         </div>
       `).join("");
     }
+    const dot = document.getElementById("bellDot");
+    if (dot) dot.classList.remove("show");
+    listEl.innerHTML = html;
     overlay.classList.add("open");
   };
 
@@ -1880,11 +2031,89 @@
     if (overlay) overlay.classList.remove("open");
   };
 
+  let userNotifications = [];
+  let notifRef = null;
+
+  function shelfCardHTML(m, badgeText = "", isTopRank = false) {
+    const avg = m.ratingCount ? (m.ratingSum / m.ratingCount).toFixed(1) : "8.5";
+    const rankCls = isTopRank ? "trend-rank top3" : "trend-rank new-pill";
+    return `
+      <div class="trend-card" onclick="openMedia('${m.id}')">
+        <div class="shelf-poster">
+          ${badgeText ? `<span class="${rankCls}">${badgeText}</span>` : ""}
+          <span class="tag-lang">${detectLangBadge(m)}</span>
+          <span class="tag-rate"><i>★</i> ${avg}</span>
+          <img src="${m.poster}" loading="lazy" alt="${decodeHTML(m.title || '')}" onerror="this.src='https://via.placeholder.com/240x360/1a1a20/e50914?text=CINEBOX'" />
+        </div>
+        <div class="trend-title">${decodeHTML(m.title || '')}</div>
+      </div>
+    `;
+  }
+
+  function renderCustomShelves() {
+    // 1. Top Movies of 2026
+    const top26Track = document.getElementById("top2026Track");
+    if (top26Track) {
+      const top26 = allMedia
+        .filter(m => {
+          const isSeries = (m.type || "").toLowerCase() === "series";
+          return !isSeries && String(m.year || "").includes("2026");
+        })
+        .sort((a, b) => ((Number(b.views) || 0) - (Number(a.views) || 0)) || ((Number(b.createdAt) || 0) - (Number(a.createdAt) || 0)))
+        .slice(0, 12);
+      top26Track.innerHTML = top26.map((m, i) => shelfCardHTML(m, `#${i + 1}`, i < 3)).join("");
+    }
+
+    // 2. Action & Thriller Picks
+    const actTrack = document.getElementById("actionThrillerTrack");
+    if (actTrack) {
+      const actList = allMedia
+        .filter(m => {
+          const c = (m.category || "").toLowerCase();
+          return c.includes("action") || c.includes("thriller");
+        })
+        .sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0))
+        .slice(0, 12);
+      actTrack.innerHTML = actList.map(m => shelfCardHTML(m, "", false)).join("");
+    }
+
+    // 3. Web Series Corner
+    const serTrack = document.getElementById("seriesCornerTrack");
+    if (serTrack) {
+      const serList = allMedia
+        .filter(m => (m.type || "").toLowerCase() === "series" || (m.category || "").toLowerCase().includes("series"))
+        .sort((a, b) => ((Number(b.createdAt) || 0) - (Number(a.createdAt) || 0)))
+        .slice(0, 12);
+      serTrack.innerHTML = serList.map(m => shelfCardHTML(m, "SERIES", false)).join("");
+    }
+  }
+
+  window.jumpToCategory = (cat) => {
+    homeMode = "discover";
+    activeCategory = cat;
+    document.querySelectorAll("#homeSubTabs .top-tab").forEach(t => t.classList.toggle("active", t.dataset.mode === "discover"));
+    document.querySelectorAll("#catsBar .cat-chip").forEach(c => c.classList.toggle("active", c.dataset.cat === cat));
+    updateHomeVisibility();
+    renderHomeGrid();
+    const gridHead = document.getElementById("gridHeading");
+    if (gridHead) gridHead.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  window.clearUserNotifications = () => {
+    if (!currentUser) return;
+    db.ref(`users/${currentUser.uid}/notifications`).remove().then(() => {
+      userNotifications = [];
+      updateBellDot();
+      openNewAddedModal();
+    });
+  };
+
   function applyMediaList(list) {
     allMedia = list;
     renderHeroSlider();
     renderTrendingRow();
     renderNewAddedRow();
+    renderCustomShelves();
     updateBellDot();
     updateHomeVisibility();
     renderHomeGrid();
@@ -2081,6 +2310,7 @@
     db.ref("requests").push({
       movieName: clean,
       userEmail: currentUser.email,
+      userUid: currentUser.uid || "",
       createdAt: Date.now()
     }).then(() => {
       showToast(`✓ "${clean}" ki request bhej di gayi!`, true);
@@ -2228,6 +2458,12 @@
   };
 
   window.openMedia = (id, restoreEpId = "", isRestore = false) => {
+    try {
+      const fpg = document.getElementById("firstPlayGuide");
+      if (fpg && !localStorage.getItem("cb_play_guide_seen_v1")) {
+        fpg.classList.add("show");
+      }
+    } catch (e) {}
     currentItem = allMedia.find(m => m.id === id);
     if (!currentItem) return;
 
@@ -2455,6 +2691,7 @@
     db.ref("requests").push({
       movieName: name,
       userEmail: currentUser.email,
+      userUid: currentUser.uid || "",
       createdAt: Date.now()
     }).then(() => {
       inp.value = "";
