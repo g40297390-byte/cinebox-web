@@ -1577,6 +1577,24 @@
     return t.value;
   }
 
+  function escapeHTML(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function safeUrl(url) {
+    try {
+      const u = new URL(String(url || "").trim());
+      return (u.protocol === "https:" || u.protocol === "http:") ? u.href : "";
+    } catch (e) {
+      return "";
+    }
+  }
+
   // FAST SPLASH CONTROL (Feels snappy on fresh install)
   const splashStart = Date.now();
   let splashHidden = false;
@@ -1841,7 +1859,7 @@
     const pAd = document.getElementById("playerAdBox");
     if (appSettings.adsEnabled) {
       if (appSettings.homeAdImg && appSettings.homeAdLink) {
-        hAd.innerHTML = `<a href="${appSettings.homeAdLink}" target="_blank" rel="noopener"><img src="${appSettings.homeAdImg}" alt="Sponsored" /></a>`;
+        hAd.innerHTML = `<a href="${safeUrl(appSettings.homeAdLink)}" target="_blank" rel="noopener"><img src="${safeUrl(appSettings.homeAdImg)}" alt="Sponsored" /></a>`;
       } else if (!window._adsterraBannerLoaded) {
         window._adsterraBannerLoaded = true;
         hAd.innerHTML = '<div class="ad-slot-banner"><iframe id="adsterraBannerFrame" width="320" height="50" scrolling="no" frameborder="0" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe></div>';
@@ -1851,7 +1869,7 @@
         }
       }
       if (appSettings.playerAdImg && appSettings.playerAdLink) {
-        pAd.innerHTML = `<a href="${appSettings.playerAdLink}" target="_blank" rel="noopener"><img src="${appSettings.playerAdImg}" alt="Sponsored" /></a>`;
+        pAd.innerHTML = `<a href="${safeUrl(appSettings.playerAdLink)}" target="_blank" rel="noopener"><img src="${safeUrl(appSettings.playerAdImg)}" alt="Sponsored" /></a>`;
         pAd.style.display = "block";
       } else {
         if (!window._adsterraNativeLoaded) {
@@ -1929,8 +1947,9 @@
     if (inpName) inpName.value = p.name || "";
     if (inpPhoto) inpPhoto.value = p.photoUrl || "";
     if (avEl) {
-      if (p.photoUrl) {
-        avEl.innerHTML = `<img src="${p.photoUrl}" alt="avatar" onerror="this.parentElement.textContent='${selectedAvatarEmoji}'" />`;
+      const cleanPhoto = safeUrl(p.photoUrl);
+      if (cleanPhoto) {
+        avEl.innerHTML = `<img src="${cleanPhoto}" alt="avatar" onerror="this.parentElement.textContent='${escapeHTML(selectedAvatarEmoji)}'" />`;
       } else {
         avEl.textContent = selectedAvatarEmoji;
       }
@@ -2114,7 +2133,7 @@
     auth.createUserWithEmailAndPassword(e, p).then(cred => {
       msg.textContent = "";
       db.ref(`users/${cred.user.uid}/profile`).set({
-        email: e, createdAt: Date.now(), lastLogin: Date.now(), banned: false
+        email: e, createdAt: Date.now(), lastLogin: Date.now()
       });
       showToast("✓ Account ban gaya hai!", true);
     }).catch(err => { msg.textContent = err.message; });
@@ -2273,8 +2292,8 @@
       </div>`;
       html += userNotifications.map(n => `
         <div style="background:rgba(229,9,20,0.1); border:1px solid rgba(229,9,20,0.3); border-radius:12px; padding:10px 12px; margin-bottom:8px;">
-          <div style="font-size:12px; font-weight:800; color:#fff; margin-bottom:3px;">${n.title ? decodeHTML(n.title) : "CineBox Team"}</div>
-          <div style="font-size:12px; color:#e5e7eb; line-height:1.4;">${decodeHTML(n.message || "")}</div>
+          <div style="font-size:12px; font-weight:800; color:#fff; margin-bottom:3px;">${n.title ? escapeHTML(decodeHTML(n.title)) : "CineBox Team"}</div>
+          <div style="font-size:12px; color:#e5e7eb; line-height:1.4;">${escapeHTML(decodeHTML(n.message || ""))}</div>
           <div style="font-size:10px; color:var(--muted); margin-top:4px;">${n.createdAt ? new Date(n.createdAt).toLocaleString() : ""}</div>
         </div>
       `).join("");
@@ -2579,8 +2598,8 @@
     if (list.length) {
       grid.innerHTML = list.map(cardHTML).join("");
     } else if (q) {
-      const safeQ = rawQ.replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-      grid.innerHTML = `<div class="empty"><strong>"${safeQ}"</strong> abhi CineBox par nahi mili.<br/><small>Ek tap mein Admin ko request bhej dein.</small><br/><button class="empty-btn" onclick="requestMissingMovie('${safeQ}')">Request "${safeQ}"</button></div>`;
+      const safeQ = escapeHTML(rawQ);
+      grid.innerHTML = `<div class="empty"><strong>"${safeQ}"</strong> abhi CineBox par nahi mili.<br/><small>Ek tap mein Admin ko request bhej dein.</small><br/><button class="empty-btn" data-req="${safeQ}" onclick="requestMissingMovie(this.dataset.req)">Request "${safeQ}"</button></div>`;
     } else {
       grid.innerHTML = `<div class="empty"><strong>${activeCategory}</strong> category mein abhi koi movie add nahi hai.<br/><small>Admin App se kisi bhi movie ko is category mein daal sakte hain.</small></div>`;
     }
