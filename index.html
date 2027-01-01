@@ -607,43 +607,41 @@
     .player-wrap iframe, .player-wrap video { width: 100%; height: 100%; border: none; display: block; }
     .player-wrap:fullscreen { width: 100vw; height: 100vh; }
 
-    /* Upgraded 3-Step Visual Player Guide */
+    /* Player Hint Line (Original) */
     .player-hint {
-      background: linear-gradient(135deg, rgba(229, 9, 20, 0.16), rgba(20, 16, 19, 0.96));
-      border-bottom: 1px solid rgba(229, 9, 20, 0.35);
-      padding: 10px 12px;
+      background: #141013;
+      border-bottom: 1px solid rgba(229, 9, 20, 0.22);
+      color: #d4d4d8;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 7px 14px;
+      text-align: center;
+      line-height: 1.35;
     }
-    .player-hint-title {
+    .player-hint strong { color: #ff6b72; }
+
+    /* Floating Admin Reply Pill beside Bell */
+    .bell-reply-pill {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, #e50914, #b91c1c);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 5px 10px;
       font-size: 11px;
       font-weight: 800;
-      color: #ff6b72;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      text-align: center;
-      margin-bottom: 7px;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 3px 12px rgba(229, 9, 20, 0.45);
+      animation: replyPulse 1.8s ease-in-out infinite;
     }
-    .player-hint-steps {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      flex-wrap: nowrap;
+    .bell-reply-pill.show { display: inline-flex; }
+    @keyframes replyPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 3px 12px rgba(229, 9, 20, 0.45); }
+      50% { transform: scale(1.04); box-shadow: 0 3px 18px rgba(229, 9, 20, 0.75); }
     }
-    .ph-step {
-      flex: 1;
-      min-width: 0;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 9px;
-      padding: 6px 4px;
-      text-align: center;
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #f4f4f5;
-      line-height: 1.25;
-    }
-    .ph-step b { color: #fbbf24; display: block; font-size: 12px; margin-bottom: 1px; }
-    .ph-arrow { color: #ff6b72; font-weight: 900; font-size: 13px; flex-shrink: 0; }
 
     /* First-Time Play Guide Banner inside Player */
     .first-play-guide {
@@ -831,6 +829,49 @@
       max-width: 90vw; text-align: center; white-space: nowrap;
     }
     .cb-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* CineBox Pro Profile Card */
+    .prof-hero {
+      display: flex; align-items: center; gap: 14px; margin-bottom: 14px;
+    }
+    .prof-avatar {
+      width: 64px; height: 64px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 30px; background: linear-gradient(135deg, #27272a, #18181b);
+      border: 2.5px solid var(--red); overflow: hidden;
+      box-shadow: 0 4px 16px rgba(229,9,20,0.35);
+    }
+    .prof-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .prof-id-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: rgba(229,9,20,0.14); border: 1px solid rgba(229,9,20,0.35);
+      color: #ff6b72; font-size: 11px; font-weight: 800;
+      padding: 2px 8px; border-radius: 999px; margin-top: 4px; cursor: pointer;
+    }
+    .prof-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 14px;
+    }
+    .prof-stat {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px; padding: 8px 6px; text-align: center;
+    }
+    .prof-stat b { display: block; font-size: 16px; color: #fff; }
+    .prof-stat span { font-size: 10px; color: var(--muted); }
+    .avatar-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 12px;
+    }
+    .av-opt {
+      height: 44px; border-radius: 12px; background: #18181d;
+      border: 1.5px solid rgba(255,255,255,0.1); font-size: 22px;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .av-opt.active { border-color: var(--red); background: rgba(229,9,20,0.18); }
+    .lang-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .lang-chip {
+      background: #18181d; border: 1px solid rgba(255,255,255,0.12); color: #d4d4d8;
+      padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+    .lang-chip.active { background: var(--red); border-color: var(--red); color: #fff; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -864,6 +905,7 @@
       <div class="brand" id="appTitleLogo">CINE<span class="box-red">BOX</span></div>
     </div>
     <div class="header-actions">
+      <button type="button" class="bell-reply-pill" id="bellReplyPill" onclick="openNewAddedModal()">📩 Admin Replied!</button>
       <button type="button" class="bell-btn" id="notifBellBtn" onclick="openNewAddedModal()" aria-label="New Added">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
@@ -1022,10 +1064,71 @@
     <div id="authMsg" style="font-size:12px; color:#ff6b72; margin-top:8px;"></div>
   </div>
 
-  <div id="userPanel" class="panel" style="display:none; border-color: rgba(16, 185, 129, 0.35);">
-    <h3>My Account <span style="font-size:11px; color:#10b981;">Active</span></h3>
-    <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Signed in as:<br/><strong id="userEmailLabel" style="color:#fff; font-size:14px;"></strong></p>
+  <div id="userPanel" class="panel" style="display:none; border-color: rgba(229, 9, 20, 0.35);">
+    <h3>My Profile <span style="font-size:11px; color:#10b981;">● Active</span></h3>
+    <div class="prof-hero">
+      <div class="prof-avatar" id="profAvatarView">🎬</div>
+      <div style="min-width:0; flex:1;">
+        <div id="profNameView" style="font-size:16px; font-weight:800; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">CineBox Member</div>
+        <div id="userEmailLabel" style="font-size:11.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></div>
+        <span class="prof-id-pill" id="profIdBadge" onclick="copyMemberId()" title="Tap to copy ID">ID: CB-00000 📋</span>
+      </div>
+    </div>
+
+    <div class="prof-stats">
+      <div class="prof-stat"><b id="profStatWatched">0</b><span>Watched</span></div>
+      <div class="prof-stat"><b id="profStatList">0</b><span>My List</span></div>
+      <div class="prof-stat" onclick="openNewAddedModal()" style="cursor:pointer;"><b id="profStatReplies">0</b><span>Replies</span></div>
+    </div>
+
+    <button type="button" class="btn btn-dark" style="margin-bottom:8px;" onclick="toggleProfileEditor()">✏️ Edit Name &amp; Photo</button>
+
+    <div id="profileEditorBox" style="display:none; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:12px; margin-bottom:10px;">
+      <label style="font-size:11px; color:var(--muted); font-weight:600; display:block; margin-bottom:4px;">Display Name</label>
+      <input type="text" id="profNameInput" placeholder="Apna naam likhein" maxlength="28" style="margin-bottom:10px;" />
+
+      <label style="font-size:11px; color:var(--muted); font-weight:600; display:block; margin-bottom:2px;">Default Avatar Chunein</label>
+      <div class="avatar-grid" id="avatarPickerGrid">
+        <button type="button" class="av-opt" data-av="🎬" onclick="selectDefaultAvatar('🎬')">🎬</button>
+        <button type="button" class="av-opt" data-av="🍿" onclick="selectDefaultAvatar('🍿')">🍿</button>
+        <button type="button" class="av-opt" data-av="😎" onclick="selectDefaultAvatar('😎')">😎</button>
+        <button type="button" class="av-opt" data-av="🔥" onclick="selectDefaultAvatar('🔥')">🔥</button>
+        <button type="button" class="av-opt" data-av="🦁" onclick="selectDefaultAvatar('🦁')">🦁</button>
+        <button type="button" class="av-opt" data-av="👑" onclick="selectDefaultAvatar('👑')">👑</button>
+        <button type="button" class="av-opt" data-av="🎮" onclick="selectDefaultAvatar('🎮')">🎮</button>
+        <button type="button" class="av-opt" data-av="🌟" onclick="selectDefaultAvatar('🌟')">🌟</button>
+      </div>
+
+      <label style="font-size:11px; color:var(--muted); font-weight:600; display:block; margin-bottom:4px;">Ya Custom Photo URL Lagayein (Optional)</label>
+      <input type="url" id="profPhotoInput" placeholder="https://i.ibb.co/..." style="margin-bottom:10px;" />
+
+      <button type="button" class="btn" onclick="saveUserProfileDetails()">💾 Save Profile</button>
+    </div>
+
     <button class="btn" id="logoutBtn" style="background:#991b1b;">Logout Account</button>
+  </div>
+
+  <div class="panel">
+    <h3 id="langPanelTitle">Language Preferences</h3>
+    <div style="margin-bottom:12px;">
+      <div class="set-label">App Language</div>
+      <div class="lang-chips" id="appLangChips">
+        <button type="button" class="lang-chip" data-lang="hinglish" onclick="setAppLanguage('hinglish')">Hinglish</button>
+        <button type="button" class="lang-chip" data-lang="en" onclick="setAppLanguage('en')">English</button>
+        <button type="button" class="lang-chip" data-lang="hi" onclick="setAppLanguage('hi')">हिन्दी</button>
+      </div>
+    </div>
+    <div>
+      <div class="set-label">Movie / Audio Language</div>
+      <div class="lang-chips" id="movieLangChips">
+        <button type="button" class="lang-chip" data-mlang="All" onclick="setMovieLanguage('All')">All</button>
+        <button type="button" class="lang-chip" data-mlang="Hindi" onclick="setMovieLanguage('Hindi')">Hindi</button>
+        <button type="button" class="lang-chip" data-mlang="English" onclick="setMovieLanguage('English')">English</button>
+        <button type="button" class="lang-chip" data-mlang="Telugu" onclick="setMovieLanguage('Telugu')">Telugu</button>
+        <button type="button" class="lang-chip" data-mlang="Tamil" onclick="setMovieLanguage('Tamil')">Tamil</button>
+        <button type="button" class="lang-chip" data-mlang="Dual Audio" onclick="setMovieLanguage('Dual Audio')">Dual Audio</button>
+      </div>
+    </div>
   </div>
 
   <div class="panel">
@@ -1126,14 +1229,7 @@
       </div>
     </div>
     <div class="player-hint">
-      <div class="player-hint-title">⚡ Ad Khule To Video Kaise Chalayein?</div>
-      <div class="player-hint-steps">
-        <div class="ph-step"><b>1. ▶ Play</b>Button Dabayein</div>
-        <span class="ph-arrow">›</span>
-        <div class="ph-step"><b>2. ↩ Back</b>Ad Khule To Dabao</div>
-        <span class="ph-arrow">›</span>
-        <div class="ph-step"><b>3. 🎬 Watch</b>Video Chalegi!</div>
-      </div>
+      <strong>Tip:</strong> Play dabane par agar ad khule toh <strong>Back</strong> dabayein — video turant chalegi.
     </div>
   </div>
 
@@ -1805,6 +1901,133 @@
   window.manualCheckUpdate = () => checkSystemPopups(true);
 
   // USER AUTH & PROFILE SYNC
+  // =========================================================
+  // PROFILE CARD, AVATARS, MEMBER ID & LANGUAGE PREFERENCES
+  // =========================================================
+  let selectedAvatarEmoji = "🎬";
+  let currentMemberId = "";
+
+  function generateMemberId(uid) {
+    let hash = 0;
+    const s = String(uid || "guest");
+    for (let i = 0; i < s.length; i++) {
+      hash = ((hash << 5) - hash) + s.charCodeAt(i);
+      hash |= 0;
+    }
+    const code = Math.abs(hash).toString(36).toUpperCase().padStart(5, "0").slice(0, 5);
+    return `CB-${code}`;
+  }
+
+  function renderUserProfileCard(p) {
+    currentMemberId = p.memberId || "";
+    selectedAvatarEmoji = p.avatarEmoji || "🎬";
+    const nameEl = document.getElementById("profNameView");
+    const idEl = document.getElementById("profIdBadge");
+    const avEl = document.getElementById("profAvatarView");
+    const inpName = document.getElementById("profNameInput");
+    const inpPhoto = document.getElementById("profPhotoInput");
+    if (nameEl) nameEl.textContent = p.name || "CineBox Member";
+    if (idEl) idEl.textContent = `ID: ${currentMemberId || "CB-00000"} 📋`;
+    if (inpName) inpName.value = p.name || "";
+    if (inpPhoto) inpPhoto.value = p.photoUrl || "";
+    if (avEl) {
+      if (p.photoUrl) {
+        avEl.innerHTML = `<img src="${p.photoUrl}" alt="avatar" onerror="this.parentElement.textContent='${selectedAvatarEmoji}'" />`;
+      } else {
+        avEl.textContent = selectedAvatarEmoji;
+      }
+    }
+    document.querySelectorAll("#avatarPickerGrid .av-opt").forEach(b => {
+      b.classList.toggle("active", b.dataset.av === selectedAvatarEmoji && !p.photoUrl);
+    });
+    updateProfileStats();
+  }
+
+  function updateProfileStats() {
+    const w = document.getElementById("profStatWatched");
+    const l = document.getElementById("profStatList");
+    const r = document.getElementById("profStatReplies");
+    if (w) w.textContent = Object.keys(userHistory || {}).length;
+    if (l) l.textContent = Object.keys(userWatchlist || {}).length;
+    if (r) r.textContent = (userNotifications || []).length;
+  }
+
+  window.toggleProfileEditor = () => {
+    const box = document.getElementById("profileEditorBox");
+    if (box) box.style.display = box.style.display === "none" ? "block" : "none";
+  };
+
+  window.selectDefaultAvatar = (emoji) => {
+    selectedAvatarEmoji = emoji;
+    const inpPhoto = document.getElementById("profPhotoInput");
+    if (inpPhoto) inpPhoto.value = "";
+    document.querySelectorAll("#avatarPickerGrid .av-opt").forEach(b => {
+      b.classList.toggle("active", b.dataset.av === emoji);
+    });
+    const avEl = document.getElementById("profAvatarView");
+    if (avEl) avEl.textContent = emoji;
+  };
+
+  window.saveUserProfileDetails = () => {
+    if (!currentUser) return showToast("Pehle Login karein.", false);
+    const name = (document.getElementById("profNameInput").value || "").trim() || "CineBox Member";
+    const photoUrl = (document.getElementById("profPhotoInput").value || "").trim();
+    const memberId = currentMemberId || generateMemberId(currentUser.uid);
+    db.ref(`users/${currentUser.uid}/profile`).update({
+      name,
+      photoUrl,
+      avatarEmoji: selectedAvatarEmoji || "🎬",
+      memberId
+    }).then(() => {
+      renderUserProfileCard({ name, photoUrl, avatarEmoji: selectedAvatarEmoji, memberId });
+      document.getElementById("profileEditorBox").style.display = "none";
+      showToast("✓ Profile save ho gayi!", true);
+    }).catch(() => showToast("Save fail hua. Dobara try karein.", false));
+  };
+
+  window.copyMemberId = () => {
+    if (!currentMemberId) return;
+    if (navigator.clipboard) navigator.clipboard.writeText(currentMemberId).catch(() => {});
+    showToast(`✓ Copied: ${currentMemberId}`, true);
+  };
+
+  const I18N_UI = {
+    en: { langTitle: "Language Preferences", latest: "Latest Releases", trending: "Trending Now", newAdded: "Newly Added", top26: "Top Movies of 2026" },
+    hi: { langTitle: "भाषा पसंद (Language)", latest: "नई रिलीज़", trending: "ट्रेंडिंग", newAdded: "अभी जोड़े गए", top26: "2026 की टॉप फिल्में" },
+    hinglish: { langTitle: "Language Preferences", latest: "Latest Releases", trending: "Trending Now", newAdded: "Newly Added", top26: "Top Movies of 2026" }
+  };
+
+  function applyAppLanguageUI(lang, save = true) {
+    const valid = ["hinglish", "en", "hi"].includes(lang) ? lang : "hinglish";
+    document.querySelectorAll("#appLangChips .lang-chip").forEach(b => b.classList.toggle("active", b.dataset.lang === valid));
+    const dict = I18N_UI[valid];
+    const lt = document.getElementById("langPanelTitle"); if (lt) lt.textContent = dict.langTitle;
+    const tHead = document.querySelector("#trendingSection h2"); if (tHead) tHead.textContent = dict.trending;
+    const nHead = document.querySelector("#newAddedSection h2"); if (nHead) nHead.textContent = dict.newAdded;
+    const yHead = document.querySelector("#top2026Section h2"); if (yHead) yHead.textContent = dict.top26;
+    if (save) {
+      try { localStorage.setItem("cb_app_lang", valid); } catch (e) {}
+      if (currentUser) db.ref(`users/${currentUser.uid}/profile`).update({ appLang: valid });
+      showToast("✓ App Language updated!", true);
+    }
+  }
+
+  function applyMovieLanguageUI(mlang, save = true) {
+    document.querySelectorAll("#movieLangChips .lang-chip").forEach(b => b.classList.toggle("active", b.dataset.mlang === mlang));
+    if (save) {
+      try { localStorage.setItem("cb_movie_lang", mlang); } catch (e) {}
+      if (currentUser) db.ref(`users/${currentUser.uid}/profile`).update({ movieLang: mlang });
+      showToast(`✓ Movie Language: ${mlang}`, true);
+    }
+  }
+
+  window.setAppLanguage = (lang) => applyAppLanguageUI(lang, true);
+  window.setMovieLanguage = (mlang) => applyMovieLanguageUI(mlang, true);
+
+  // Apply saved guest preferences immediately on load
+  applyAppLanguageUI(localStorage.getItem("cb_app_lang") || "hinglish", false);
+  applyMovieLanguageUI(localStorage.getItem("cb_movie_lang") || "All", false);
+
   auth.onAuthStateChanged(user => {
     currentUser = user;
     if (notifRef) { notifRef.off(); notifRef = null; }
@@ -1815,6 +2038,7 @@
         const val = snap.val();
         userNotifications = val ? Object.entries(val).map(([id, n]) => ({ id, ...n })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)) : [];
         updateBellDot();
+        updateProfileStats();
       });
       const profRef = db.ref(`users/${user.uid}/profile`);
       profRef.once("value", snap => {
@@ -1824,25 +2048,44 @@
           alert("Aapka account Admin dwara suspend kar diya gaya hai.");
           return;
         }
+        const memberId = data.memberId || generateMemberId(user.uid);
+        const displayName = data.name || (user.email ? user.email.split("@")[0] : "CineBox Member");
+        const avatarEmoji = data.avatarEmoji || "🎬";
+        const photoUrl = data.photoUrl || "";
+        const appLang = data.appLang || localStorage.getItem("cb_app_lang") || "hinglish";
+        const movieLang = data.movieLang || localStorage.getItem("cb_movie_lang") || "All";
         profRef.update({
           email: user.email,
+          memberId,
+          name: displayName,
+          avatarEmoji,
+          photoUrl,
+          appLang,
+          movieLang,
           createdAt: data.createdAt || Date.now(),
           lastLogin: Date.now()
         });
+        renderUserProfileCard({ name: displayName, memberId, avatarEmoji, photoUrl, email: user.email });
+        applyAppLanguageUI(appLang, false);
+        applyMovieLanguageUI(movieLang, false);
       });
 
       document.getElementById("authPanel").style.display = "none";
       document.getElementById("userPanel").style.display = "block";
       document.getElementById("userEmailLabel").textContent = user.email;
+      const fallbackId = generateMemberId(user.uid);
+      document.getElementById("profIdBadge").textContent = `ID: ${fallbackId} 📋`;
 
       db.ref(`users/${user.uid}/watchlist`).on("value", s => {
         userWatchlist = s.val() || {};
         renderLibrary();
         updateWatchlistButton();
+        updateProfileStats();
       });
       db.ref(`users/${user.uid}/history`).on("value", s => {
         userHistory = s.val() || {};
         renderLibrary();
+        updateProfileStats();
       });
     } else {
       userWatchlist = {};
@@ -1879,10 +2122,38 @@
     }).catch(err => { msg.textContent = err.message; });
   };
 
-  document.getElementById("logoutBtn").onclick = () => {
-    if (confirm("Kya aap apne account se Logout karna chahte hain?")) {
-      auth.signOut();
+  let logoutConfirmTimer = null;
+  let logoutArmed = false;
+  document.getElementById("logoutBtn").onclick = function () {
+    const btn = this;
+    if (!logoutArmed) {
+      logoutArmed = true;
+      btn.textContent = "Confirm Logout? (Tap Again)";
+      btn.style.background = "#dc2626";
+      clearTimeout(logoutConfirmTimer);
+      logoutConfirmTimer = setTimeout(() => {
+        logoutArmed = false;
+        btn.textContent = "Logout Account";
+        btn.style.background = "#991b1b";
+      }, 4000);
+      return;
     }
+    clearTimeout(logoutConfirmTimer);
+    logoutArmed = false;
+    btn.textContent = "Logging out...";
+    btn.style.background = "#991b1b";
+    if (notifRef) { notifRef.off(); notifRef = null; }
+    userNotifications = [];
+    auth.signOut().then(() => {
+      btn.textContent = "Logout Account";
+      document.getElementById("userPanel").style.display = "none";
+      document.getElementById("authPanel").style.display = "block";
+      updateBellDot();
+      showToast("✓ Successfully Logged Out!", true);
+    }).catch(err => {
+      btn.textContent = "Logout Account";
+      showToast("Logout error: " + (err && err.message || "Try again"), false);
+    });
   };
 
   // LOAD MOVIES & SERIES WITH 30-MIN LOCAL CACHE
@@ -1967,11 +2238,29 @@
 
   function updateBellDot() {
     const dot = document.getElementById("bellDot");
-    if (!dot) return;
-    const hasUnreadReply = userNotifications.some(n => !n.read);
-    const latestTs = allMedia.length ? Math.max(...allMedia.map(m => Number(m.createdAt) || 0)) : 0;
-    const seenTs = Number(localStorage.getItem("cb_last_seen_added_ts") || 0);
-    dot.classList.toggle("show", hasUnreadReply || (latestTs > seenTs));
+    const pill = document.getElementById("bellReplyPill");
+    const unread = userNotifications.filter(n => !n.read);
+    const hasUnreadReply = unread.length > 0;
+    if (dot) {
+      const latestTs = allMedia.length ? Math.max(...allMedia.map(m => Number(m.createdAt) || 0)) : 0;
+      const seenTs = Number(localStorage.getItem("cb_last_seen_added_ts") || 0);
+      dot.classList.toggle("show", hasUnreadReply || (latestTs > seenTs));
+    }
+    if (pill) {
+      if (hasUnreadReply) {
+        if (unread.length > 1) {
+          pill.textContent = `📩 ${unread.length} New Replies`;
+        } else {
+          const t = String(unread[0].title || "").toLowerCase();
+          if (t.includes("fulfilled")) pill.textContent = "✓ Request Added!";
+          else if (t.includes("fixed")) pill.textContent = "✓ Issue Fixed!";
+          else pill.textContent = "📩 Admin Replied!";
+        }
+        pill.classList.add("show");
+      } else {
+        pill.classList.remove("show");
+      }
+    }
   }
 
   window.openNewAddedModal = () => {
@@ -2022,6 +2311,8 @@
     }
     const dot = document.getElementById("bellDot");
     if (dot) dot.classList.remove("show");
+    const pill = document.getElementById("bellReplyPill");
+    if (pill) pill.classList.remove("show");
     listEl.innerHTML = html;
     overlay.classList.add("open");
   };
