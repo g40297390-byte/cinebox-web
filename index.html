@@ -1844,7 +1844,7 @@
         hAd.innerHTML = `<a href="${appSettings.homeAdLink}" target="_blank" rel="noopener"><img src="${appSettings.homeAdImg}" alt="Sponsored" /></a>`;
       } else if (!window._adsterraBannerLoaded) {
         window._adsterraBannerLoaded = true;
-        hAd.innerHTML = '<div class="ad-slot-banner"><iframe id="adsterraBannerFrame" width="320" height="50" scrolling="no" frameborder="0"></iframe></div>';
+        hAd.innerHTML = '<div class="ad-slot-banner"><iframe id="adsterraBannerFrame" width="320" height="50" scrolling="no" frameborder="0" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe></div>';
         const bf = document.getElementById("adsterraBannerFrame");
         if (bf) {
           bf.srcdoc = '<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;background:transparent;display:flex;justify-content:center;align-items:center;overflow:hidden;}</style></head><body><script>atOptions={"key":"1f634488d8d0d3c2340eaa3e7a8f63f0","format":"iframe","height":50,"width":320,"params":{}};<\/script><script data-cfasync="false" src="https://bancadeltempoidea.org/22/1f634488d8d0d3c2340eaa3e7a8f63f0"><\/script></body></html>';
@@ -1856,13 +1856,11 @@
       } else {
         if (!window._adsterraNativeLoaded) {
           window._adsterraNativeLoaded = true;
-          pAd.innerHTML = '<div class="ad-slot-native"><div id="container-9dfbd0f0605b8bdfde2c147afa453d81"></div></div>';
-          const ns = document.createElement("script");
-          ns.async = true;
-          ns.setAttribute("fetchpriority", "high");
-          ns.setAttribute("data-cfasync", "false");
-          ns.src = "https://bancadeltempoidea.org/21/9dfbd0f0605b8bdfde2c147afa453d81";
-          pAd.appendChild(ns);
+          pAd.innerHTML = '<div class="ad-slot-native"><iframe id="adsterraNativeFrame" style="width:100%; min-height:260px; border:0; background:transparent; display:block;" scrolling="no" frameborder="0" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe></div>';
+          const nf = document.getElementById("adsterraNativeFrame");
+          if (nf) {
+            nf.srcdoc = '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;padding:4px 0;background:transparent;color:#fff;font-family:system-ui,sans-serif;overflow:hidden;}</style></head><body><div id="container-9dfbd0f0605b8bdfde2c147afa453d81"></div><script async fetchpriority="high" data-cfasync="false" src="https://bancadeltempoidea.org/21/9dfbd0f0605b8bdfde2c147afa453d81"><\/script></body></html>';
+          }
         }
         pAd.style.display = "block";
       }
