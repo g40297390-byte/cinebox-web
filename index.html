@@ -211,77 +211,132 @@
     }
 
     /* =========================================================
-       HERO FEATURED BANNER
+       HERO FEATURED BANNER (PRO CINEMATIC v4)
        ========================================================= */
     .hero-wrap {
-      position: relative; margin: 12px 14px 10px;
-      border-radius: 16px; overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      background: var(--surface);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      position: relative; margin: 12px 14px 12px;
+      border-radius: 20px; overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: #0b0c10;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(229, 9, 20, 0.12);
     }
     .hero-track {
       display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
       scrollbar-width: none; scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
     }
     .hero-track::-webkit-scrollbar { display: none; }
     .hero-slide {
-      min-width: 100%; height: 215px; position: relative;
-      scroll-snap-align: start; cursor: pointer;
+      min-width: 100%; height: 238px; position: relative;
+      scroll-snap-align: start; cursor: pointer; overflow: hidden;
+      background: #0b0c10;
     }
-    .hero-slide img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
+    .hero-bg-blur {
+      position: absolute; inset: -14px; width: calc(100% + 28px); height: calc(100% + 28px);
+      object-fit: cover; filter: blur(18px) saturate(1.25) brightness(0.48);
+      transform: scale(1.06); pointer-events: none;
+    }
+    .hero-backdrop-full {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center 20%; display: block;
+    }
+    .hero-mini-poster {
+      position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+      width: 112px; height: 168px; border-radius: 12px; object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.78);
+      z-index: 2;
     }
     .hero-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(
-        to top,
-        rgba(9, 9, 11, 0.96) 8%,
-        rgba(9, 9, 11, 0.55) 48%,
-        rgba(9, 9, 11, 0.12) 100%
-      );
+      position: absolute; inset: 0; z-index: 3;
+      background:
+        linear-gradient(90deg, rgba(8, 9, 13, 0.94) 0%, rgba(8, 9, 13, 0.78) 48%, rgba(8, 9, 13, 0.16) 100%),
+        linear-gradient(to top, rgba(8, 9, 13, 0.92) 4%, rgba(8, 9, 13, 0.08) 55%);
       display: flex; flex-direction: column; justify-content: flex-end;
-      padding: 14px;
+      padding: 16px 140px 16px 16px;
+    }
+    .hero-overlay.has-backdrop {
+      background:
+        linear-gradient(90deg, rgba(8, 9, 13, 0.90) 0%, rgba(8, 9, 13, 0.45) 55%, rgba(8, 9, 13, 0.10) 100%),
+        linear-gradient(to top, rgba(8, 9, 13, 0.96) 6%, rgba(8, 9, 13, 0.15) 60%);
+      padding-right: 18px;
     }
     .hero-kicker {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.9px;
-      color: #d4d4d8; text-transform: uppercase; margin-bottom: 4px;
+      display: inline-flex; align-items: center; gap: 5px; width: fit-content;
+      font-size: 9.5px; font-weight: 800; letter-spacing: 0.7px;
+      color: #fde68a; text-transform: uppercase;
+      background: rgba(229, 9, 20, 0.26); border: 1px solid rgba(229, 9, 20, 0.55);
+      padding: 3px 9px; border-radius: 99px; margin-bottom: 7px;
+      backdrop-filter: blur(6px);
     }
     .hero-title {
-      font-size: 19px; font-weight: 900; line-height: 1.15;
-      margin-bottom: 5px; text-shadow: 0 2px 8px rgba(0,0,0,0.85);
+      font-size: 20px; font-weight: 900; line-height: 1.12; color: #fff;
+      margin-bottom: 6px; text-shadow: 0 2px 12px rgba(0,0,0,0.92);
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
     .hero-meta-row {
-      display: flex; align-items: center; gap: 8px;
-      font-size: 12px; color: #e4e4e7; font-weight: 600; margin-bottom: 11px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      font-size: 11.5px; color: #e4e4e7; font-weight: 600; margin-bottom: 12px;
     }
-    .hero-star { color: var(--red); font-weight: 800; }
+    .hero-star { color: #facc15; font-weight: 800; }
+    .hero-pill-hd {
+      font-size: 9.5px; font-weight: 800; padding: 1px 6px; border-radius: 4px;
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.22); color: #fff;
+    }
     .hero-actions { display: flex; align-items: center; gap: 9px; }
     .hero-play {
-      background: var(--red); color: #fff; border: none;
-      padding: 8px 18px; border-radius: 22px; font-size: 12.5px; font-weight: 800;
+      background: #ffffff; color: #09090b; border: none;
+      padding: 9px 18px; border-radius: 24px; font-size: 12.5px; font-weight: 900;
       cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-      box-shadow: 0 4px 14px rgba(229, 9, 20, 0.4);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      transition: transform 0.15s ease;
     }
+    .hero-play:active { transform: scale(0.95); }
     .hero-save-btn {
-      width: 34px; height: 34px; border-radius: 50%;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #fff; font-size: 14px; font-weight: 800;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(8px);
+      color: #fff; font-size: 16px; font-weight: 800;
       display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
     .hero-dots {
-      position: absolute; bottom: 14px; right: 14px;
+      position: absolute; bottom: 13px; right: 16px; z-index: 5;
       display: flex; gap: 5px; align-items: center;
+      background: rgba(0,0,0,0.45); padding: 4px 8px; border-radius: 99px;
+      backdrop-filter: blur(6px);
     }
     .dot {
-      width: 5px; height: 5px; border-radius: 50%;
-      background: rgba(255, 255, 255, 0.32); transition: all 0.2s ease;
+      width: 5px; height: 5px; border-radius: 99px;
+      background: rgba(255, 255, 255, 0.38); transition: all 0.25s ease;
+      cursor: pointer;
     }
     .dot.active {
-      width: 16px; border-radius: 4px; background: var(--red);
+      width: 20px; background: var(--red);
     }
+
+    /* Continue Watching Progress Bar */
+    .cw-prog-track {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+      background: rgba(255, 255, 255, 0.22); z-index: 3;
+    }
+    .cw-prog-fill {
+      height: 100%; background: var(--red); border-radius: 0 2px 2px 0;
+    }
+    .cw-time-badge {
+      position: absolute; left: 6px; bottom: 9px; z-index: 3;
+      background: rgba(0, 0, 0, 0.78); color: #fff; font-size: 9.5px; font-weight: 700;
+      padding: 2px 6px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.12);
+    }
+    .player-hint-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .reload-vid-btn {
+      background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 8px; padding: 4px 9px; font-size: 11px; font-weight: 700;
+      white-space: nowrap; cursor: pointer; flex-shrink: 0;
+    }
+    .reload-vid-btn:active { background: var(--red); }
 
     /* v3.2: Trending Sub-Pills, Language Tag & Big Watermark Rank */
     .trend-sub-pills {
@@ -1228,8 +1283,9 @@
         <button type="button" class="fpg-btn" onclick="dismissFirstPlayGuide()">Samajh Gaya ▶</button>
       </div>
     </div>
-    <div class="player-hint">
-      <strong>Tip:</strong> Play dabane par agar ad khule toh <strong>Back</strong> dabayein — video turant chalegi.
+    <div class="player-hint player-hint-row">
+      <span><strong>Tip:</strong> Ad khule toh <strong>Back</strong> dabayein. Buffering ho toh <strong>Reload</strong> karein.</span>
+      <button type="button" class="reload-vid-btn" onclick="reloadCurrentPlayer()">↻ Reload</button>
     </div>
   </div>
 
@@ -1359,9 +1415,12 @@
     }
   });
 
-  // UNIQUE DEVICE TRACKER (1 tiny ping/day)
+  // UNIQUE DEVICE + ENGAGEMENT TRACKER (Write-only safe: zero .transaction() so hardened Firebase Rules never block!)
+  window.__cbDevId = null;
+  window.__cbStats = { visitCount: 1, daysActive: 1, totalTimeSec: 0, playerTimeSec: 0, moviesOpened: 0 };
   (function trackAppDevice() {
     try {
+      const STATS_KEY = "cb_dev_stats_v1";
       let devId = localStorage.getItem("cb_device_id_v1");
       let isNew = false;
       if (!devId) {
@@ -1369,14 +1428,80 @@
         localStorage.setItem("cb_device_id_v1", devId);
         isNew = true;
       }
-      const todayKey = new Date().toISOString().slice(0, 10);
-      if (isNew || localStorage.getItem("cb_dev_ping_day") !== todayKey) {
-        const now = Date.now();
-        const data = isNew ? { firstSeen: now, lastSeen: now } : { lastSeen: now };
-        db.ref("devices/" + devId).update(data).then(() => {
-          localStorage.setItem("cb_dev_ping_day", todayKey);
+      window.__cbDevId = devId;
+
+      let st = { visitCount: 0, daysActive: 0, totalTimeSec: 0, playerTimeSec: 0, moviesOpened: 0 };
+      try {
+        const saved = JSON.parse(localStorage.getItem(STATS_KEY) || "null");
+        if (saved && typeof saved === "object") st = Object.assign(st, saved);
+      } catch (e) {}
+
+      const nowIst = new Date(Date.now() + 330 * 60 * 1000);
+      const todayKey = nowIst.toISOString().slice(0, 10);
+      const lastDay = localStorage.getItem("cb_dev_ping_day") || "";
+      const devRef = db.ref("devices/" + devId);
+      const now = Date.now();
+
+      if (isNew || st.daysActive < 1) {
+        st.daysActive = Math.max(1, Number(st.daysActive) || 1);
+        localStorage.setItem("cb_dev_ping_day", todayKey);
+      } else if (lastDay !== todayKey) {
+        st.daysActive = (Number(st.daysActive) || 1) + 1;
+        localStorage.setItem("cb_dev_ping_day", todayKey);
+      }
+
+      if (!sessionStorage.getItem("cb_visit_counted")) {
+        sessionStorage.setItem("cb_visit_counted", "1");
+        st.visitCount = (Number(st.visitCount) || 0) + 1;
+      } else {
+        st.visitCount = Math.max(1, Number(st.visitCount) || 1);
+      }
+
+      window.__cbStats = st;
+      localStorage.setItem(STATS_KEY, JSON.stringify(st));
+
+      const initialPayload = {
+        lastSeen: now,
+        visitCount: st.visitCount,
+        daysActive: st.daysActive,
+        totalTimeSec: Number(st.totalTimeSec) || 0,
+        playerTimeSec: Number(st.playerTimeSec) || 0,
+        moviesOpened: Number(st.moviesOpened) || 0
+      };
+      if (isNew) initialPayload.firstSeen = now;
+      devRef.update(initialPayload).catch(() => {});
+
+      let dirty = false;
+      setInterval(() => {
+        if (document.hidden) return;
+        st.totalTimeSec = (Number(st.totalTimeSec) || 0) + 1;
+        dirty = true;
+        const pModal = document.getElementById("playerModal");
+        if (pModal && pModal.classList.contains("open")) {
+          st.playerTimeSec = (Number(st.playerTimeSec) || 0) + 1;
+          if (typeof window.__cbTickMovieProgress === "function") {
+            window.__cbTickMovieProgress(1);
+          }
+        }
+      }, 1000);
+
+      function flushEngagement() {
+        if (!window.__cbDevId || !dirty) return;
+        dirty = false;
+        try { localStorage.setItem(STATS_KEY, JSON.stringify(st)); } catch (e) {}
+        db.ref("devices/" + window.__cbDevId).update({
+          lastSeen: Date.now(),
+          visitCount: Number(st.visitCount) || 1,
+          daysActive: Number(st.daysActive) || 1,
+          totalTimeSec: Number(st.totalTimeSec) || 0,
+          playerTimeSec: Number(st.playerTimeSec) || 0,
+          moviesOpened: Number(st.moviesOpened) || 0
         }).catch(() => {});
       }
+      window.__cbFlushEngagement = flushEngagement;
+      setInterval(flushEngagement, 30000);
+      document.addEventListener("visibilitychange", () => { if (document.hidden) flushEngagement(); });
+      window.addEventListener("pagehide", flushEngagement);
     } catch (e) {}
   })();
 
@@ -1386,6 +1511,14 @@
     if (sessionStorage.getItem(seenKey)) return;
     sessionStorage.setItem(seenKey, "1");
     db.ref(`movies/${id}/views`).transaction(v => (Number(v) || 0) + 1).catch(() => {});
+    if (window.__cbDevId && window.__cbStats) {
+      window.__cbStats.moviesOpened = (Number(window.__cbStats.moviesOpened) || 0) + 1;
+      try { localStorage.setItem("cb_dev_stats_v1", JSON.stringify(window.__cbStats)); } catch (e) {}
+      db.ref("devices/" + window.__cbDevId).update({
+        moviesOpened: window.__cbStats.moviesOpened,
+        lastSeen: Date.now()
+      }).catch(() => {});
+    }
     logAppEvent("video_play", { video_id: id, video_title: title || "" });
   }
 
@@ -1420,17 +1553,53 @@
     } catch (e) {}
   }
 
-  // CONTINUE WATCHING
+  // CONTINUE WATCHING (with Watch Progress Bar + Estimated Watched Time)
   const CW_KEY = "cb_continue_v1";
+  let __cwActiveId = null;
+  let __cwSaveCounter = 0;
+
+  function formatWatchedBadge(sec) {
+    const s = Math.max(0, Number(sec || 0));
+    if (s < 30) return "Tap to Watch";
+    const mins = Math.floor(s / 60);
+    if (mins < 1) return s + "s watched";
+    if (mins < 60) return mins + "m watched";
+    const h = Math.floor(mins / 60);
+    const rm = mins % 60;
+    return h + "h " + (rm ? rm + "m" : "") + " watched";
+  }
+
+  window.__cbTickMovieProgress = function(deltaSec) {
+    if (!__cwActiveId) return;
+    try {
+      let list = JSON.parse(localStorage.getItem(CW_KEY) || "[]");
+      if (!Array.isArray(list)) return;
+      const idx = list.findIndex(x => x.id === __cwActiveId);
+      if (idx === -1) return;
+      list[idx].progressSec = (Number(list[idx].progressSec) || 0) + deltaSec;
+      list[idx].watchedAt = Date.now();
+      localStorage.setItem(CW_KEY, JSON.stringify(list));
+      __cwSaveCounter += deltaSec;
+      if (__cwSaveCounter >= 15) {
+        __cwSaveCounter = 0;
+        renderContinueWatching();
+      }
+    } catch (e) {}
+  };
+
   function saveContinueWatching(item) {
     if (!item || !item.id) return;
+    __cwActiveId = item.id;
     try {
       let list = JSON.parse(localStorage.getItem(CW_KEY) || "[]");
       if (!Array.isArray(list)) list = [];
+      const existing = list.find(x => x.id === item.id);
+      const prevProg = existing ? (Number(existing.progressSec) || 0) : 0;
       list = list.filter(x => x.id !== item.id);
       list.unshift({
         id: item.id, title: item.title || "", poster: item.poster || "",
-        category: item.category || "", type: item.type || "movie", watchedAt: Date.now()
+        category: item.category || "", type: item.type || "movie",
+        progressSec: prevProg, watchedAt: Date.now()
       });
       localStorage.setItem(CW_KEY, JSON.stringify(list.slice(0, 10)));
       renderContinueWatching();
@@ -1453,16 +1622,39 @@
         return;
       }
       sec.style.display = "block";
-      track.innerHTML = list.map(m => `
+      track.innerHTML = list.map(m => {
+        const isSeries = (m.type || "").toLowerCase() === "series";
+        const targetSec = isSeries ? 2700 : 7200;
+        const progSec = Number(m.progressSec || 0);
+        const pct = progSec > 0 ? Math.min(96, Math.max(8, Math.round((progSec / targetSec) * 100))) : 5;
+        const badge = formatWatchedBadge(progSec);
+        return `
         <div class="cw-card" onclick="openMedia('${m.id}')">
-          <div class="shelf-poster">
+          <div class="shelf-poster" style="position:relative;">
             <img src="${m.poster}" loading="lazy" onerror="this.src='https://via.placeholder.com/200x300/1a1a20/e50914?text=CINEBOX'" />
+            <div class="cw-time-badge">${escapeHTML(badge)}</div>
+            <div class="cw-prog-track"><div class="cw-prog-fill" style="width:${pct}%"></div></div>
           </div>
           <div class="cw-card-title">${decodeHTML(m.title)}</div>
         </div>
-      `).join("");
+      `;
+      }).join("");
     } catch (e) { sec.style.display = "none"; }
   }
+
+  window.reloadCurrentPlayer = () => {
+    const mount = document.getElementById("playerMount");
+    if (!mount) return;
+    const iframe = mount.querySelector("iframe");
+    if (iframe && iframe.src) {
+      const u = iframe.src;
+      iframe.src = "about:blank";
+      setTimeout(() => { iframe.src = u; }, 120);
+      showToast("↻ Player reloading...", true);
+    } else if (__cwActiveId) {
+      openMedia(__cwActiveId);
+    }
+  };
 
   window.clearContinueWatching = () => {
     try { localStorage.removeItem(CW_KEY); } catch (e) {}
@@ -2480,45 +2672,80 @@
   loadMediaWithCache();
 
   function renderHeroSlider() {
-    const featured = allMedia.filter(m => m.featured);
+    const featured = allMedia.filter(m => m.featured).slice(0, 8);
     const sec = document.getElementById("heroSection");
     const track = document.getElementById("heroTrack");
     const dots = document.getElementById("heroDots");
     if (!featured.length || !track || !dots) { if (sec) sec.style.display = "none"; return; }
 
-    track.innerHTML = featured.map(m => {
+    track.innerHTML = featured.map((m, i) => {
       const avg = m.ratingCount ? (m.ratingSum / m.ratingCount).toFixed(1) : "8.5";
       const isSeries = (m.type || '').toLowerCase() === 'series';
+      const hasBackdrop = !!(m.backdrop && safeUrl(m.backdrop));
+      const posterSrc = safeUrl(m.poster) || 'https://via.placeholder.com/300x450/1a1a20/e50914?text=CINEBOX';
+      const bgImg = hasBackdrop
+        ? `<img class="hero-backdrop-full" src="${safeUrl(m.backdrop)}" onerror="this.src='${posterSrc}'" />`
+        : `<img class="hero-bg-blur" src="${posterSrc}" onerror="this.style.display='none'" />
+           <img class="hero-mini-poster" src="${posterSrc}" onerror="this.style.display='none'" />`;
+      const saved = (typeof userWatchlist !== "undefined" && userWatchlist && userWatchlist[m.id]);
+      const catShort = escapeHTML((m.category || 'HD').split(',')[0].trim());
       return `
       <div class="hero-slide" onclick="openMedia('${m.id}')">
-        <img src="${m.poster}" onerror="this.src='https://via.placeholder.com/600x340/1a1a20/e50914?text=CINEBOX'" />
-        <div class="hero-overlay">
-          <div class="hero-kicker">RECOMMENDED • ${isSeries ? 'SERIES' : 'MOVIE'}${m.year ? ' • ' + m.year : ''}</div>
+        ${bgImg}
+        <div class="hero-overlay ${hasBackdrop ? 'has-backdrop' : ''}">
+          <div class="hero-kicker">#${i + 1} FEATURED • ${isSeries ? 'SERIES' : 'MOVIE'}</div>
           <div class="hero-title">${decodeHTML(m.title)}</div>
           <div class="hero-meta-row">
             <span class="hero-star">★ ${avg}</span>
-            <span>${m.category || 'HD'}</span>
+            <span>•</span>
+            <span>${catShort}</span>
+            ${m.year ? `<span>• ${escapeHTML(String(m.year).split('•')[0].trim())}</span>` : ''}
+            <span class="hero-pill-hd">HD</span>
           </div>
           <div class="hero-actions">
             <button type="button" class="hero-play" onclick="event.stopPropagation(); openMedia('${m.id}')">▶ Watch Now</button>
-            <button type="button" class="hero-save-btn" onclick="event.stopPropagation(); quickToggleWatchlist('${m.id}')" title="Save to My List">+</button>
+            <button type="button" class="hero-save-btn" onclick="event.stopPropagation(); quickToggleWatchlist('${m.id}')" title="Save to My List">${saved ? '✓' : '+'}</button>
           </div>
         </div>
       </div>
     `;
     }).join("");
 
-    dots.innerHTML = featured.map((_, i) => `<div class="dot ${i === 0 ? 'active' : ''}"></div>`).join("");
+    dots.innerHTML = featured.map((_, i) => `<div class="dot ${i === 0 ? 'active' : ''}" data-i="${i}"></div>`).join("");
+
+    let idx = 0;
+    const setActiveDot = (newIdx) => {
+      idx = newIdx;
+      dots.querySelectorAll(".dot").forEach((d, di) => d.classList.toggle("active", di === idx));
+    };
+
+    dots.querySelectorAll(".dot").forEach((d, i) => {
+      d.onclick = (e) => {
+        e.stopPropagation();
+        track.scrollTo({ left: track.clientWidth * i, behavior: "smooth" });
+        setActiveDot(i);
+      };
+    });
+
+    let scrollDeb = null;
+    track.onscroll = () => {
+      if (scrollDeb) clearTimeout(scrollDeb);
+      scrollDeb = setTimeout(() => {
+        if (track.clientWidth > 0) {
+          const cur = Math.round(track.scrollLeft / track.clientWidth);
+          setActiveDot(Math.max(0, Math.min(featured.length - 1, cur)));
+        }
+      }, 60);
+    };
 
     if (sliderTimer) clearInterval(sliderTimer);
-    let idx = 0;
     if (featured.length > 1) {
       sliderTimer = setInterval(() => {
-        if (sec.style.display === "none") return;
-        idx = (idx + 1) % featured.length;
-        track.scrollTo({ left: track.clientWidth * idx, behavior: "smooth" });
-        dots.querySelectorAll(".dot").forEach((d, di) => d.classList.toggle("active", di === idx));
-      }, 4500);
+        if (sec.style.display === "none" || document.hidden) return;
+        const next = (idx + 1) % featured.length;
+        track.scrollTo({ left: track.clientWidth * next, behavior: "smooth" });
+        setActiveDot(next);
+      }, 5000);
     }
   }
 
